@@ -9,7 +9,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # repo root
+STATIC = Path(__file__).resolve().parent / "static"
 sys.path.insert(0, str(ROOT))
 from pub import core, menu, scene  # noqa: E402
 
@@ -43,9 +44,9 @@ class H(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         q = parse_qs(u.query)
         if u.path in ("/", "/index.html"):
-            return self._send((ROOT / "static" / "index.html").read_bytes(), "text/html; charset=utf-8")
+            return self._send((STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
         if u.path in ("/connect.txt", "/connect"):
-            return self._send((ROOT / "static" / "connect.txt").read_bytes(), "text/plain; charset=utf-8")
+            return self._send((STATIC / "connect.txt").read_bytes(), "text/plain; charset=utf-8")
         if u.path == "/background.png":
             return self._send(scene.background_png(), "image/png", cache=True)
         if u.path == "/snapshot.png":
