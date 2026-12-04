@@ -11,7 +11,7 @@ import traceback
 import uuid
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # repo root, so `import pub` works
 from pub import core, menu  # noqa: E402
 
 SESSION = uuid.uuid4().hex
