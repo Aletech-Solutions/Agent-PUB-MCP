@@ -1,6 +1,6 @@
 """Tests for the MCP server: JSON-RPC handling and tool dispatch.
 
-The module-level `pub` in mcp_server is constructed at import time, so the
+The module-level `pub` in pub.server is constructed at import time, so the
 environment must point at a throwaway database before we import it.
 """
 
@@ -17,8 +17,7 @@ os.environ["PUB_LLM"] = "off"
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-import mcp_server  # noqa: E402
-from pub import core  # noqa: E402
+from pub import core, server as mcp_server  # noqa: E402
 
 
 def rpc(method, params=None, msg_id=1):
